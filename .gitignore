@@ -5,3 +5,4 @@
 .Rhistory
 .RData
 __pycache__/
+.netlify/

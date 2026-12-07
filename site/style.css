@@ -190,6 +190,57 @@ h2 span:not(.org) {
   white-space: nowrap;
 }
 
+/* writing index */
+
+.post-list { list-style: none; padding: 0; }
+.post-list li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: 0.2em;
+  margin-bottom: 0.6em;
+}
+
+/* posts */
+
+main.post { max-width: 42em; }
+
+.post-title { font-size: 2em; margin: 0.3em 0 0.2em; }
+.post-meta { margin: 0 0 1.8em; }
+
+.post h2 { font-size: 1.35em; }
+.post h3 { font: 600 1.15em/1.3 var(--serif); margin: 1.6em 0 0.4em; }
+
+.post img, .post video { max-width: 100%; height: auto; }
+.post .html-widget { max-width: 100%; margin: 1.2em 0; }
+.html-widget a, .leaflet-container a { background-image: none; padding: 0; }
+
+.post pre {
+  font: 0.82em/1.5 var(--mono);
+  background: #f7f6f2;
+  border-left: 3px solid var(--rule);
+  padding: 0.8em 1em;
+  overflow-x: auto;
+}
+
+.post code { font-family: var(--mono); font-size: 0.9em; }
+.post pre code { font-size: inherit; }
+
+.post table { border-collapse: collapse; font-size: 0.9em; margin: 1em 0; }
+.post th, .post td { padding: 0.25em 0.7em; border-bottom: 1px solid #e3e3e3; text-align: left; }
+
+.post blockquote {
+  margin: 1.2em 0;
+  padding-left: 1em;
+  border-left: 3px solid var(--blue);
+  color: var(--muted);
+}
+
+.post .footnotes { font-size: 0.9em; color: var(--muted); }
+.post .footnotes hr { margin: 2em 0 1em; }
+
+.back { margin-top: 2.5em; }
+
 footer {
   font-style: italic;
   font-size: 0.9em;

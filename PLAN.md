@@ -6,7 +6,7 @@ Branch: `site-redesign`
 
 - Professional profile: current role, short bio, resume, contact
 - Short descriptions of projects, with links out
-- Keep all 12 old blog posts live at their current URLs
+- Keep the 11 published old blog posts live at their current URLs (the draft pums post stays unpublished)
 - Simple, plain-text look with some personality, nothing generic
 - Near-zero maintenance, edited about once a year
 
@@ -31,7 +31,7 @@ Branch: `site-redesign`
 | `/` | Bio, current role, links |
 | `/work/` | Project list with blurbs and links |
 | `/blog/` | Writing index, dated list |
-| `/blog/<slug>/` | 12 frozen posts, slugs unchanged |
+| `/blog/<slug>/` | 11 frozen posts, slugs unchanged |
 | `/resume.pdf` | Current resume |
 | `/404.html` | Not-found page |
 
@@ -97,6 +97,7 @@ Dropped: subway study (the PDF stays at `/pdf/subway.pdf` so old links work).
 ## Migration of old posts
 
 - Sources moved to `archive/blog-src/`; `scripts/wrap-posts.py` writes `site/blog/<slug>/index.html` and the writing index
+- Posts marked `draft: true` are skipped
 - Only the widget libraries and assets the posts use are copied to `site/`
 - MathJax 3.2.2 (with SRI) loads only on posts with math
 - GitHub links into `static/` pinned to commit `d4e9bfe`

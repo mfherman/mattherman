@@ -91,6 +91,8 @@ def write(path, text):
 posts = []
 for src in sorted(SRC.glob("*.html")):
     meta, body = parse(src)
+    if meta.get("draft") == "true":
+        continue
     title = html.escape(meta["title"], quote=False)
     if "\\[" in body or "\\(" in body:
         body = MATHJAX + body

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work — Matt Herman</title>
+<meta name="description" content="Projects Matt Herman has worked on at the CSG Justice Center, NYC ACS, and elsewhere.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+
+<!-- GA4, production only -->
+<script>
+  if (location.hostname === "mattherman.info") {
+    const s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=G-C7ZE7DTWZW";
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag("js", new Date());
+    gtag("config", "G-C7ZE7DTWZW");
+  }
+</script>
+</head>
+<body>
+<main>
+
+<p class="site-name"><a href="/">Matt Herman</a></p>
+<nav><a href="/work/">Work</a> | <a href="/blog/">Writing</a> | <a href="/resume.pdf">Resume</a> | <a href="mailto:mfherman@gmail.com">Email</a></nav>
+<hr>
+
+<h1 class="page-title">Work</h1>
+<p class="lede">Some things I've built, led, or helped with. My <a href="/resume.pdf">resume</a> has the full picture.</p>
+
+<h2><span>CSG Justice Center</span><span class="org">2021–now</span></h2>
+
+<div class="project">
+  <h3><a href="https://justicecounts.csgjusticecenter.org/">Justice Counts</a></h3>
+  <p>A common set of metrics that criminal justice agencies can collect and publish. I led metric development, which meant deciding which indicators mattered most and writing each one as a definition that agencies could measure and report the same way. I worked directly with agency data staff and with Recidiviz, who built the publishing platform.</p>
+</div>
+
+<div class="project">
+  <h3><a href="https://projects.csgjusticecenter.org/justice-data-snapshots/">Justice Data Snapshots</a></h3>
+  <p>The latest data for every state on crime, arrests, behavioral health, corrections, the justice workforce, and recidivism, all in one place for state decision-makers. I led development and built the R pipelines that pull together more than 70 public data sources.</p>
+</div>
+
+<div class="project">
+  <h3><a href="https://projects.csgjusticecenter.org/advancing-data-in-corrections/">Advancing Data in Corrections</a></h3>
+  <p>Online courses and a learning community for analysts who work in state corrections agencies. I lead the program, write some of the courses, and run the community.</p>
+</div>
+
+<h2><span>NYC Administration for Children's Services</span><span class="org">2019–21</span></h2>
+
+<div class="project">
+  <h3>ChildStat data and dashboards</h3>
+  <p>An automated pipeline in R and Oracle SQL that pulled child protection records from hundreds of tables and turned them into standardized performance indicators. Its dashboards and reports became the agency's source of truth for ChildStat, its quality improvement meetings. During Covid, I built an Early Alert Dashboard that tracked week-to-week changes in child protection metrics for senior leadership.</p>
+</div>
+
+<h2><span>Earlier and on the side</span></h2>
+
+<div class="project">
+  <h3><a href="https://walker-data.com/tidycensus/">tidycensus</a><span class="org">R package</span></h3>
+  <p>An R package for downloading US Census and American Community Survey data through the Census API. I'm a co-author. I also wrote <a href="https://nycgeo.mattherman.info">nycgeo</a>, a smaller package of New York City boundaries and census estimates.</p>
+</div>
+
+<div class="project">
+  <h3>Predicting shelter entry from case notes<span class="org">NYC Mayor's Office, 2017–18</span></h3>
+  <p>With the Center for Innovation through Data Intelligence and the Department of Homeless Services, I used natural language processing of Homebase case notes to predict whether someone would enter a homeless shelter. We tested whether words and topics from caseworkers' notes improved a model built on structured records.</p>
+</div>
+
+<div class="project">
+  <h3>Westchester Covid-19 tracker<span class="tag">archived, 2020–21</span></h3>
+  <p>A site that tracked cases, testing, deaths, school and nursing home outbreaks, hospital capacity, and racial disparities across Westchester County and its towns. It updated itself a couple of times a day from state and county data.</p>
+  <p class="links"><a href="https://westchester-covid.mattherman.info/">Site</a> · <a href="https://github.com/mfherman/westchester-covid">Code</a></p>
+</div>
+
+<hr>
+<footer>Last modified: December 7, 2026 · <a href="https://github.com/mfherman">github</a> · <a href="https://www.linkedin.com/in/matt-herman-research/">linkedin</a> · <span class="score" title="server score, receiver score, server number">0–0–2</span></footer>
+
+</main>
+</body>
+</html>

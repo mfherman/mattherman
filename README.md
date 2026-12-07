@@ -1,5 +1,30 @@
-Oh Hello! 
+# mattherman.info
 
-This is the GitHub repository for my personal website, [mattherman.info](http://mattherman.info).
+Source for my personal site, [mattherman.info](https://mattherman.info).
 
-The tools I used to make the website are [blogdown](https://bookdown.org/yihui/blogdown/), [Hugo](https://gohugo.io/), [GitHub](https://github.com/mfherman/mattherman), and [Netlify](https://www.netlify.com/). As someone who was essentially new to html, css, and most things web, Alison Presmanes Hill's [blogdown tutorial](https://alison.rbind.io/post/up-and-running-with-blogdown/) was incredibly helpful in guiding my initial setup.
+The site is hand-written static HTML with no build step. Netlify serves the `site/` folder as is.
+
+## Layout
+
+| Path | What it is |
+|---|---|
+| `site/` | Everything that is served |
+| `site/style.css` | The one stylesheet |
+| `site/blog/<slug>/` | Old blog posts (2018–2020), generated |
+| `archive/blog-src/` | Original blogdown sources for the posts, not served |
+| `scripts/wrap-posts.py` | Wraps the posts in the site header and footer |
+| `netlify.toml` | Publish folder and redirects from old URLs |
+
+## Editing
+
+- Home and work pages: edit `site/index.html` and `site/work/index.html` directly.
+- Header, nav, or footer: change them in each page, plus `HEAD` and `FOOT` in `scripts/wrap-posts.py`, then run `python scripts/wrap-posts.py` to regenerate the posts and the writing index.
+- Resume: replace `site/resume.pdf`.
+
+## Preview
+
+```sh
+python -m http.server 8000 --directory site
+```
+
+Then open <http://localhost:8000>.

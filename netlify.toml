@@ -1,0 +1,47 @@
+# Static site, no build step. These settings override the Netlify UI.
+
+[build]
+  publish = "site"
+  command = "exit 0"
+
+# Old Hugo URLs
+
+[[redirects]]
+  from = "/home/"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/projects/*"
+  to = "/work/"
+  status = 301
+
+[[redirects]]
+  from = "/pdf/mh-resume.pdf"
+  to = "/resume.pdf"
+  status = 301
+
+[[redirects]]
+  from = "/index.xml"
+  to = "/blog/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/index.xml"
+  to = "/blog/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/page/*"
+  to = "/blog/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/*"
+  to = "/blog/"
+  status = 301
+
+[[redirects]]
+  from = "/categories/*"
+  to = "/blog/"
+  status = 301

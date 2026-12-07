@@ -46,14 +46,14 @@ site/                 # Netlify publish dir
   style.css
   resume.pdf
   rmarkdown-libs/     # widget JS/CSS, paths unchanged
-  img/ pdf/ ppt/ csv/ # assets old posts link to
+  img/ pdf/ csv/       # assets old posts link to
 scripts/
   wrap-posts.*        # wraps old post HTML in the new header/footer
 archive/blog-src/     # original .Rmd sources, not deployed
 netlify.toml
 ```
 
-Removed: `config.toml`, `themes/`, `index.Rmd`, `content/`, `static/`, `.Rproj`.
+Removed: `config.toml`, `themes/`, `index.Rmd`, `content/`, `static/`, `mh_website.Rproj`.
 
 ## Design
 
@@ -96,23 +96,21 @@ Dropped: subway study (the PDF stays at `/pdf/subway.pdf` so old links work).
 
 ## Migration of old posts
 
-1. Strip Hugo front matter from `content/blog/*.html`, keep title and date
-2. Wrap the body in the new header/footer via `scripts/wrap-posts`
-3. Write each one to `site/blog/<slug>/index.html`
-4. Copy `rmarkdown-libs/` and assets to the same root paths
-5. Check every widget post (leaflet, DT) renders
-6. Drop the stray `ppt-patchwork` duplicate (2019-12-26 files)
-
-The script stays in the repo so the header can be re-applied to all posts later.
+- Sources moved to `archive/blog-src/`; `scripts/wrap-posts.py` writes `site/blog/<slug>/index.html` and the writing index
+- Only the widget libraries and assets the posts use are copied to `site/`
+- MathJax 3.2.2 (with SRI) loads only on posts with math
+- GitHub links into `static/` pinned to commit `d4e9bfe`
+- Dead Stamen basemaps replaced with `Esri.WorldGrayCanvas` (tmap's current default)
 
 ## Redirects (`netlify.toml`)
 
 | From | To |
 |---|---|
-| `/projects/` | `/work/` |
+| `/home/` | `/` |
+| `/projects/*` | `/work/` |
 | `/pdf/mh-resume.pdf` | `/resume.pdf` |
-| `/blog/oh-hello/` | `/blog/` |
 | `/index.xml`, `/blog/index.xml` | `/blog/` |
+| `/blog/page/*`, `/tags/*`, `/categories/*` | `/blog/` |
 
 ## Phases
 
@@ -122,5 +120,7 @@ The script stays in the repo so the header can be re-applied to all posts later.
 4. Migrate posts and assets, build the writing index, add the GA4 tag to every page
 5. Redirects, 404, `netlify.toml`, delete Hugo files
 6. Open a PR and review the Netlify deploy preview
-7. Change Netlify build settings (no build command, publish `site/`), then merge
+7. Final text review, then merge
+
+`netlify.toml` sets the publish folder and build command, which override the Netlify UI, so no dashboard change is needed.
 

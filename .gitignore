@@ -1,8 +1,7 @@
+.DS_Store
+*.stackdump
+.quarto/
 .Rproj.user
 .Rhistory
 .RData
-.Ruserdata
-blogdown
-.DS_Store
-public/*.stackdump
-.quarto/
+__pycache__/

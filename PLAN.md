@@ -57,12 +57,18 @@ Removed: `config.toml`, `themes/`, `index.Rmd`, `content/`, `static/`, `.Rproj`.
 
 ## Design
 
-- Near-monospace or system type, one column, about 70 characters wide
-- Underlined links, minimal color, one accent at most
-- Text-style nav: `[about] [work] [writing] [resume]`
-- Dotted-leader project list with years
-- Code blocks in plain monospace, no highlighter
-- Light and dark via `prefers-color-scheme`
+- Early-web personal homepage, one column, about 36em wide, white background
+- Newsreader headings, Atkinson Hyperlegible Next body, both self-hosted in `site/fonts/`
+- Highlighter theme
+  - Phrase highlights: yellow, pink, green
+  - Heading underline: blue
+  - Links: ink-blue text, thin orange marker stroke, full orange on hover
+- Dates as small red stamp boxes
+- Round photo floated right, no frame
+- Pipe-separated nav: Work | Writing | Resume | Email
+- Hidden pickleball references: favicon, "0–0–2" in footer, "Stay out of the kitchen." photo tooltip
+- Light mode only
+- Code blocks in plain monospace, no syntax highlighter
 - Old posts share the same header and footer
 
 ## Content

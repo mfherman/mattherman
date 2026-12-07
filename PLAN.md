@@ -91,8 +91,10 @@ Removed: `config.toml`, `themes/`, `index.Rmd`, `content/`, `static/`, `mh_websi
 | tidycensus, plus a one-line mention of `nycgeo` | Open source | Package sites |
 | Homebase shelter-entry NLP | CIDI | None |
 | Westchester Covid tracker, labeled "archived, 2020–21" | Personal | Live site + GitHub repo |
-
-Dropped: subway study (the PDF stays at `/pdf/subway.pdf` so old links work).
+| Ends Meat, 2015–18 | Butcher shop | Shop site |
+| Subway study, Fall 2015 practicum, published in *Applied Mobilities* | Hunter College | `/pdf/subway.pdf` |
+| StoryCorps, 2007–11 | StoryCorps | storycorps.org |
+| WKCR, DJ and station manager, 2002–06 | Columbia | wkcr.org |
 
 ## Migration of old posts
 

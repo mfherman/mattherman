@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup: post dates</title>
+<style>
+/* fonts */
+
+@font-face {
+  font-family: "Newsreader";
+  src: url("../site/fonts/newsreader.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Newsreader";
+  src: url("../site/fonts/newsreader-italic.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("../site/fonts/atkinson-next.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("../site/fonts/atkinson-next-italic.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* tokens */
+
+:root {
+  --ink: #1d1d1d;
+  --muted: #6b6b6b;
+  --rule: #b5b5b5;
+  --link: #1c2f7a;
+  --stamp: #b3261e;
+
+  --orange: #ffbf73;
+  --yellow: #e6f86a;
+  --pink: #ffc2e2;
+  --green: #b8f2c2;
+  --blue: #c5dcff;
+
+  --serif: "Newsreader", Georgia, serif;
+  --sans: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  --mono: "Courier New", ui-monospace, monospace;
+}
+
+/* base */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font: 17px/1.6 var(--sans);
+}
+
+main {
+  max-width: 36em;
+  margin: 0 auto;
+  padding: 3.5rem 1.25rem 4rem;
+}
+
+h1, h2 {
+  font-family: var(--serif);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+h1 { font-size: 2.6em; margin: 0.35em 0 0.35em; }
+h2 { font-size: 1.3em; margin: 2em 0 0.5em; }
+
+/* links: thin orange marker stroke, full highlight on hover */
+
+a, a:visited {
+  color: var(--link);
+  text-decoration: none;
+  padding: 0 0.1em;
+  background: linear-gradient(var(--orange), var(--orange)) no-repeat 0 100% / 100% 0.18em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: background-size 0.15s;
+}
+
+a:hover, a:focus-visible { background-size: 100% 100%; }
+a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+
+hr {
+  border: 0;
+  border-top: 1px dashed var(--rule);
+  margin: 1.6em 0;
+  clear: both;
+}
+
+ul { padding-left: 1.1em; }
+li { margin-bottom: 0.3em; }
+li::marker { color: #9a9a9a; }
+
+/* highlighter */
+
+mark {
+  color: inherit;
+  padding: 0 0.15em;
+  border-radius: 0.3em 0.1em 0.35em 0.15em;
+}
+
+.hl-yellow { background: var(--yellow); }
+.hl-pink { background: var(--pink); }
+.hl-green { background: var(--green); }
+
+h2 span:not(.org) {
+  background: linear-gradient(transparent 58%, var(--blue) 58%);
+  padding: 0 0.15em;
+}
+
+/* pieces */
+
+.photo {
+  float: right;
+  width: 120px;
+  height: 120px;
+  margin: 0 0 1em 1.6em;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.date {
+  font: 0.7em/1.5 var(--mono);
+  color: var(--stamp);
+  vertical-align: 0.12em;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  padding: 0 0.35em;
+  margin-right: 0.35em;
+  white-space: nowrap;
+}
+
+/* subpage header */
+
+.site-name {
+  font: 600 1.5em/1.2 var(--serif);
+  margin: 0 0 0.3em;
+}
+
+.site-name a, .site-name a:visited {
+  color: var(--ink);
+  background: none;
+  padding: 0;
+}
+
+.page-title { font-size: 2.2em; margin: 0.2em 0 0.4em; }
+.lede { color: var(--muted); }
+
+/* project entries */
+
+.org {
+  font: 0.85em var(--sans);
+  font-weight: 400;
+  color: var(--muted);
+  margin-left: 0.4em;
+}
+
+.project { margin: 0 0 1.6em; }
+
+.project h3 {
+  font: 600 1.15em/1.3 var(--serif);
+  margin: 0 0 0.2em;
+}
+
+.project p { margin: 0 0 0.4em; }
+
+.project .links { font-size: 0.92em; }
+
+.tag {
+  font: 0.7em/1.5 var(--mono);
+  color: var(--muted);
+  vertical-align: 0.15em;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  padding: 0 0.35em;
+  margin-left: 0.4em;
+  white-space: nowrap;
+}
+
+/* writing index */
+
+.post-list { list-style: none; padding: 0; }
+.post-list li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: 0.2em;
+  margin-bottom: 0.6em;
+}
+
+/* posts */
+
+main.post { max-width: 42em; }
+
+.post-title { font-size: 2em; margin: 0.3em 0 0.2em; }
+.post-meta { margin: 0 0 1.8em; }
+
+.post h2 { font-size: 1.35em; }
+.post h3 { font: 600 1.15em/1.3 var(--serif); margin: 1.6em 0 0.4em; }
+
+.post img, .post video { max-width: 100%; height: auto; }
+.post .html-widget { max-width: 100%; margin: 1.2em 0; }
+.html-widget a, .leaflet-container a { background-image: none; padding: 0; }
+
+.post pre {
+  font: 0.82em/1.5 var(--mono);
+  background: #f7f6f2;
+  border-left: 3px solid var(--rule);
+  padding: 0.8em 1em;
+  overflow-x: auto;
+}
+
+.post code { font-family: var(--mono); font-size: 0.9em; }
+.post pre code { font-size: inherit; }
+
+.post table { border-collapse: collapse; font-size: 0.9em; margin: 1em 0; }
+.post th, .post td { padding: 0.25em 0.7em; border-bottom: 1px solid #e3e3e3; text-align: left; }
+
+.post blockquote {
+  margin: 1.2em 0;
+  padding-left: 1em;
+  border-left: 3px solid var(--blue);
+  color: var(--muted);
+}
+
+.post .footnotes { font-size: 0.9em; color: var(--muted); }
+.post .footnotes hr { margin: 2em 0 1em; }
+
+.back { margin-top: 2.5em; }
+
+footer {
+  font-style: italic;
+  font-size: 0.9em;
+  color: var(--muted);
+}
+
+.score {
+  font: 0.9em var(--mono);
+  font-style: normal;
+  cursor: help;
+}
+
+@media (max-width: 520px) {
+  body { font-size: 16px; }
+  .photo { width: 88px; height: 88px; margin-left: 1em; }
+  h1 { font-size: 2.2em; }
+}
+.variant { font-family: sans-serif; font-size: 0.8rem; color: #777; text-transform: uppercase; letter-spacing: 0.05em; background: #f4f4f4; padding: 0.6em 1.25rem; margin: 0; }
+.sep { border-top: 6px solid #ddd; margin: 0; }
+main { padding-top: 1.5rem; padding-bottom: 2rem; }
+
+.plain-date { color: var(--muted); font-variant-numeric: tabular-nums; margin-right: 0.6em; white-space: nowrap; }
+.after-date { color: var(--muted); font-size: 0.9em; white-space: nowrap; }
+.year-list h3 { font: 600 1.1em var(--serif); margin: 1.2em 0 0.3em; color: var(--muted); }
+.year-list ul { list-style: none; padding: 0; margin: 0; }
+</style>
+</head>
+<body>
+<p class="variant">A. Plain gray date in front (same format, no box)</p><main><ul class="post-list">
+<li><span class="plain-date">2020-05-21</span> <span><a href="#">Custom sorting of strings in DT with an invisible column</a></span></li>
+<li><span class="plain-date">2020-05-17</span> <span><a href="#">Using the SearchPanes extension with DT</a></span></li>
+<li><span class="plain-date">2020-01-03</span> <span><a href="#">Use patchwork and R Markdown for multi-image slide layouts in PowerPoint</a></span></li>
+<li><span class="plain-date">2019-11-18</span> <span><a href="#">A new option to display Census API calls from tidycensus</a></span></li>
+<li><span class="plain-date">2019-10-20</span> <span><a href="#">space = "free" or how to fix your facet (width)</a></span></li>
+<li><span class="plain-date">2018-11-13</span> <span><a href="#">Getting Census data from multiple years using tidycensus and purrr</a></span></li>
+<li><span class="plain-date">2018-10-09</span> <span><a href="#">Point-in-polygon with sf</a></span></li>
+<li><span class="plain-date">2018-10-07</span> <span><a href="#">Getting Census data from multiple states using tidycensus and purrr</a></span></li>
+<li><span class="plain-date">2018-02-28</span> <span><a href="#">How Staten Island voted in 2016 (and what it might mean for 2018)</a></span></li>
+<li><span class="plain-date">2018-01-31</span> <span><a href="#">How many women in New York are pregnant right now?</a></span></li>
+<li><span class="plain-date">2018-01-12</span> <span><a href="#">Oh, Hello</a></span></li>
+</ul></main><hr class="sep">
+<p class="variant">B. Title first, written-out date after</p><main><ul class="post-list" style="display:block">
+<li style="display:block"><a href="#">Custom sorting of strings in DT with an invisible column</a> <span class="after-date">&middot; May 21, 2020</span></li>
+<li style="display:block"><a href="#">Using the SearchPanes extension with DT</a> <span class="after-date">&middot; May 17, 2020</span></li>
+<li style="display:block"><a href="#">Use patchwork and R Markdown for multi-image slide layouts in PowerPoint</a> <span class="after-date">&middot; January 3, 2020</span></li>
+<li style="display:block"><a href="#">A new option to display Census API calls from tidycensus</a> <span class="after-date">&middot; November 18, 2019</span></li>
+<li style="display:block"><a href="#">space = "free" or how to fix your facet (width)</a> <span class="after-date">&middot; October 20, 2019</span></li>
+<li style="display:block"><a href="#">Getting Census data from multiple years using tidycensus and purrr</a> <span class="after-date">&middot; November 13, 2018</span></li>
+<li style="display:block"><a href="#">Point-in-polygon with sf</a> <span class="after-date">&middot; October 9, 2018</span></li>
+<li style="display:block"><a href="#">Getting Census data from multiple states using tidycensus and purrr</a> <span class="after-date">&middot; October 7, 2018</span></li>
+<li style="display:block"><a href="#">How Staten Island voted in 2016 (and what it might mean for 2018)</a> <span class="after-date">&middot; February 28, 2018</span></li>
+<li style="display:block"><a href="#">How many women in New York are pregnant right now?</a> <span class="after-date">&middot; January 31, 2018</span></li>
+<li style="display:block"><a href="#">Oh, Hello</a> <span class="after-date">&middot; January 12, 2018</span></li>
+</ul></main><hr class="sep">
+<p class="variant">C. Grouped by year, no date on each post</p><main class="year-list">
+<h3>2020</h3><ul>
+<li><a href="#">Custom sorting of strings in DT with an invisible column</a></li>
+<li><a href="#">Using the SearchPanes extension with DT</a></li>
+<li><a href="#">Use patchwork and R Markdown for multi-image slide layouts in PowerPoint</a></li>
+</ul>
+<h3>2019</h3><ul>
+<li><a href="#">A new option to display Census API calls from tidycensus</a></li>
+<li><a href="#">space = "free" or how to fix your facet (width)</a></li>
+</ul>
+<h3>2018</h3><ul>
+<li><a href="#">Getting Census data from multiple years using tidycensus and purrr</a></li>
+<li><a href="#">Point-in-polygon with sf</a></li>
+<li><a href="#">Getting Census data from multiple states using tidycensus and purrr</a></li>
+<li><a href="#">How Staten Island voted in 2016 (and what it might mean for 2018)</a></li>
+<li><a href="#">How many women in New York are pregnant right now?</a></li>
+<li><a href="#">Oh, Hello</a></li>
+</ul></main><hr class="sep">
+<p class="variant">Homepage "Old posts" with no dates</p><main><h2><span>Old posts</span></h2><ul>
+<li><a href="#">Custom sorting of strings in DT with an invisible column</a></li>
+<li><a href="#">Using the SearchPanes extension with DT</a></li>
+<li><a href="#">Use patchwork and R Markdown for multi-image slide layouts in PowerPoint</a></li>
+<li><a href="#">More&hellip;</a></li></ul></main>
+</body></html>

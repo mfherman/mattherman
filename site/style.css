@@ -39,7 +39,6 @@
   --muted: #6b6b6b;
   --rule: #b5b5b5;
   --link: #1c2f7a;
-  --stamp: #b3261e;
 
   --orange: #ffbf73;
   --yellow: #e6f86a;
@@ -115,6 +114,7 @@ mark {
 .hl-yellow { background: var(--yellow); }
 .hl-pink { background: var(--pink); }
 .hl-green { background: var(--green); }
+.hl-blue { background: var(--blue); }
 
 h2 span:not(.org) {
   background: linear-gradient(transparent 58%, var(--blue) 58%);
@@ -123,24 +123,8 @@ h2 span:not(.org) {
 
 /* pieces */
 
-.photo {
-  float: right;
-  width: 120px;
-  height: 120px;
-  margin: 0 0 1em 1.6em;
-  border-radius: 50%;
-  object-fit: cover;
-}
-
 .date {
-  font: 0.7em/1.5 var(--mono);
-  color: var(--stamp);
-  vertical-align: 0.12em;
-  border: 1px solid currentColor;
-  border-radius: 3px;
-  padding: 0 0.35em;
-  margin-right: 0.35em;
-  white-space: nowrap;
+  color: var(--muted);
 }
 
 /* subpage header */
@@ -155,6 +139,17 @@ h2 span:not(.org) {
   background: none;
   padding: 0;
 }
+
+/* masthead: photo left, name and nav right */
+
+.masthead { display: flex; align-items: center; gap: 0.9em; }
+.masthead img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; }
+.masthead .site-name { font-size: 1.9em; margin: 0 0 0.1em; }
+.masthead nav { margin: 0; }
+
+.masthead-home { gap: 1.4em; }
+.masthead-home img { width: 120px; height: 120px; }
+.masthead-home h1 { margin: 0 0 0.15em; }
 
 .page-title { font-size: 2.2em; margin: 0.2em 0 0.4em; }
 .lede { color: var(--muted); }
@@ -190,16 +185,10 @@ h2 span:not(.org) {
   white-space: nowrap;
 }
 
-/* writing index */
+/* blog index */
 
-.post-list { list-style: none; padding: 0; }
-.post-list li {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: baseline;
-  gap: 0.2em;
-  margin-bottom: 0.6em;
-}
+.year-list h2 { font: 600 1.1em var(--serif); margin: 1.2em 0 0.3em; color: var(--muted); }
+.year-list ul { list-style: none; padding: 0; margin: 0; }
 
 /* posts */
 
@@ -255,6 +244,7 @@ footer {
 
 @media (max-width: 520px) {
   body { font-size: 16px; }
-  .photo { width: 88px; height: 88px; margin-left: 1em; }
+  .masthead img { width: 52px; height: 52px; }
+  .masthead-home img { width: 88px; height: 88px; }
   h1 { font-size: 2.2em; }
 }

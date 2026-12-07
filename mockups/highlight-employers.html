@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup: highlight every employer</title>
+<style>
+/* fonts */
+
+@font-face {
+  font-family: "Newsreader";
+  src: url("../site/fonts/newsreader.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Newsreader";
+  src: url("../site/fonts/newsreader-italic.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("../site/fonts/atkinson-next.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("../site/fonts/atkinson-next-italic.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* tokens */
+
+:root {
+  --ink: #1d1d1d;
+  --muted: #6b6b6b;
+  --rule: #b5b5b5;
+  --link: #1c2f7a;
+  --stamp: #b3261e;
+
+  --orange: #ffbf73;
+  --yellow: #e6f86a;
+  --pink: #ffc2e2;
+  --green: #b8f2c2;
+  --blue: #c5dcff;
+
+  --serif: "Newsreader", Georgia, serif;
+  --sans: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  --mono: "Courier New", ui-monospace, monospace;
+}
+
+/* base */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font: 17px/1.6 var(--sans);
+}
+
+main {
+  max-width: 36em;
+  margin: 0 auto;
+  padding: 3.5rem 1.25rem 4rem;
+}
+
+h1, h2 {
+  font-family: var(--serif);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+h1 { font-size: 2.6em; margin: 0.35em 0 0.35em; }
+h2 { font-size: 1.3em; margin: 2em 0 0.5em; }
+
+/* links: thin orange marker stroke, full highlight on hover */
+
+a, a:visited {
+  color: var(--link);
+  text-decoration: none;
+  padding: 0 0.1em;
+  background: linear-gradient(var(--orange), var(--orange)) no-repeat 0 100% / 100% 0.18em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: background-size 0.15s;
+}
+
+a:hover, a:focus-visible { background-size: 100% 100%; }
+a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+
+hr {
+  border: 0;
+  border-top: 1px dashed var(--rule);
+  margin: 1.6em 0;
+  clear: both;
+}
+
+ul { padding-left: 1.1em; }
+li { margin-bottom: 0.3em; }
+li::marker { color: #9a9a9a; }
+
+/* highlighter */
+
+mark {
+  color: inherit;
+  padding: 0 0.15em;
+  border-radius: 0.3em 0.1em 0.35em 0.15em;
+}
+
+.hl-yellow { background: var(--yellow); }
+.hl-pink { background: var(--pink); }
+.hl-green { background: var(--green); }
+
+h2 span:not(.org) {
+  background: linear-gradient(transparent 58%, var(--blue) 58%);
+  padding: 0 0.15em;
+}
+
+/* pieces */
+
+.photo {
+  float: right;
+  width: 120px;
+  height: 120px;
+  margin: 0 0 1em 1.6em;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.date {
+  font: 0.7em/1.5 var(--mono);
+  color: var(--stamp);
+  vertical-align: 0.12em;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  padding: 0 0.35em;
+  margin-right: 0.35em;
+  white-space: nowrap;
+}
+
+/* subpage header */
+
+.site-name {
+  font: 600 1.5em/1.2 var(--serif);
+  margin: 0 0 0.3em;
+}
+
+.site-name a, .site-name a:visited {
+  color: var(--ink);
+  background: none;
+  padding: 0;
+}
+
+.page-title { font-size: 2.2em; margin: 0.2em 0 0.4em; }
+.lede { color: var(--muted); }
+
+/* project entries */
+
+.org {
+  font: 0.85em var(--sans);
+  font-weight: 400;
+  color: var(--muted);
+  margin-left: 0.4em;
+}
+
+.project { margin: 0 0 1.6em; }
+
+.project h3 {
+  font: 600 1.15em/1.3 var(--serif);
+  margin: 0 0 0.2em;
+}
+
+.project p { margin: 0 0 0.4em; }
+
+.project .links { font-size: 0.92em; }
+
+.tag {
+  font: 0.7em/1.5 var(--mono);
+  color: var(--muted);
+  vertical-align: 0.15em;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  padding: 0 0.35em;
+  margin-left: 0.4em;
+  white-space: nowrap;
+}
+
+/* writing index */
+
+.post-list { list-style: none; padding: 0; }
+.post-list li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: 0.2em;
+  margin-bottom: 0.6em;
+}
+
+/* posts */
+
+main.post { max-width: 42em; }
+
+.post-title { font-size: 2em; margin: 0.3em 0 0.2em; }
+.post-meta { margin: 0 0 1.8em; }
+
+.post h2 { font-size: 1.35em; }
+.post h3 { font: 600 1.15em/1.3 var(--serif); margin: 1.6em 0 0.4em; }
+
+.post img, .post video { max-width: 100%; height: auto; }
+.post .html-widget { max-width: 100%; margin: 1.2em 0; }
+.html-widget a, .leaflet-container a { background-image: none; padding: 0; }
+
+.post pre {
+  font: 0.82em/1.5 var(--mono);
+  background: #f7f6f2;
+  border-left: 3px solid var(--rule);
+  padding: 0.8em 1em;
+  overflow-x: auto;
+}
+
+.post code { font-family: var(--mono); font-size: 0.9em; }
+.post pre code { font-size: inherit; }
+
+.post table { border-collapse: collapse; font-size: 0.9em; margin: 1em 0; }
+.post th, .post td { padding: 0.25em 0.7em; border-bottom: 1px solid #e3e3e3; text-align: left; }
+
+.post blockquote {
+  margin: 1.2em 0;
+  padding-left: 1em;
+  border-left: 3px solid var(--blue);
+  color: var(--muted);
+}
+
+.post .footnotes { font-size: 0.9em; color: var(--muted); }
+.post .footnotes hr { margin: 2em 0 1em; }
+
+.back { margin-top: 2.5em; }
+
+footer {
+  font-style: italic;
+  font-size: 0.9em;
+  color: var(--muted);
+}
+
+.score {
+  font: 0.9em var(--mono);
+  font-style: normal;
+  cursor: help;
+}
+
+@media (max-width: 520px) {
+  body { font-size: 16px; }
+  .photo { width: 88px; height: 88px; margin-left: 1em; }
+  h1 { font-size: 2.2em; }
+}
+.variant { font-family: sans-serif; font-size: 0.8rem; color: #777; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 3rem; }
+</style>
+</head>
+<body>
+<main>
+<h1>Matt Herman</h1>
+
+<p class="variant">A. Every employer, one color</p>
+
+<p>I'm a data scientist at the <mark class="hl-yellow">Council of State Governments Justice Center</mark>, where I lead a team of three data scientists. We work with state corrections agencies and policymakers on their data. I build forecasts of prison populations, review my team's code and analysis, and teach corrections analysts through <a href="#">Advancing Data in Corrections</a>.</p>
+<p>Before that, I was Deputy Director of ChildStat Data at the <mark class="hl-yellow">NYC Administration for Children's Services</mark>. I built the pipeline that turned the agency's child protection records into the numbers it used in ChildStat meetings.</p>
+<p>I write a lot of R. I'm a co-author of <a href="#">tidycensus</a>, and I used to <a href="#">write here</a> about census data, maps, and tables.</p>
+<p>I started out at <mark class="hl-yellow">StoryCorps</mark>, recording more than 500 oral histories, and I helped open a butcher shop called <mark class="hl-yellow">Ends Meat</mark>. I live in Katonah, NY, with my wife, our two daughters, and two cats.</p>
+
+<p class="variant">B. Every employer, a different color each</p>
+
+<p>I'm a data scientist at the <mark class="hl-yellow">Council of State Governments Justice Center</mark>, where I lead a team of three data scientists. We work with state corrections agencies and policymakers on their data. I build forecasts of prison populations, review my team's code and analysis, and teach corrections analysts through <a href="#">Advancing Data in Corrections</a>.</p>
+<p>Before that, I was Deputy Director of ChildStat Data at the <mark class="hl-green">NYC Administration for Children's Services</mark>. I built the pipeline that turned the agency's child protection records into the numbers it used in ChildStat meetings.</p>
+<p>I write a lot of R. I'm a co-author of <a href="#">tidycensus</a>, and I used to <a href="#">write here</a> about census data, maps, and tables.</p>
+<p>I started out at <mark class="hl-pink">StoryCorps</mark>, recording more than 500 oral histories, and I helped open a butcher shop called <mark style="background: var(--blue)">Ends Meat</mark>. I live in Katonah, NY, with my wife, our two daughters, and two cats.</p>
+
+</main>
+</body>
+</html>

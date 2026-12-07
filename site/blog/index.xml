@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Matt Herman — Blog</title>
+  <link>https://mattherman.info/blog/</link>
+  <description>Old posts from 2018–2020, mostly about R, census data, maps, and tables.</description>
+  <language>en-us</language>
+  <atom:link href="https://mattherman.info/blog/index.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>Custom sorting of strings in DT with an invisible column</title>
+    <link>https://mattherman.info/blog/dt_sort_secondary/</link>
+    <guid>https://mattherman.info/blog/dt_sort_secondary/</guid>
+    <pubDate>Thu, 21 May 2020 00:00:00 GMT</pubDate>
+    <description>Tip 2 in a series on making R Markdown dashboards feel interactive without Shiny: sort string dates in a DT table by an invisible column.</description>
+  </item>
+  <item>
+    <title>Using the SearchPanes extension with DT</title>
+    <link>https://mattherman.info/blog/dt_searchpanes/</link>
+    <guid>https://mattherman.info/blog/dt_searchpanes/</guid>
+    <pubDate>Sun, 17 May 2020 00:00:00 GMT</pubDate>
+    <description>Tip 1 in a series on making R Markdown dashboards feel interactive without Shiny: use the SearchPanes extension to filter rows in a DT table.</description>
+  </item>
+  <item>
+    <title>Use patchwork and R Markdown for multi-image slide layouts in PowerPoint</title>
+    <link>https://mattherman.info/blog/ppt-patchwork/</link>
+    <guid>https://mattherman.info/blog/ppt-patchwork/</guid>
+    <pubDate>Fri, 03 Jan 2020 00:00:00 GMT</pubDate>
+    <description>Recently at work, I’ve been building R Markdown documents to generate PowerPoint slides. In general, this is a pretty straightforward process and is…</description>
+  </item>
+  <item>
+    <title>A new option to display Census API calls from tidycensus</title>
+    <link>https://mattherman.info/blog/tidycensus-show-call/</link>
+    <guid>https://mattherman.info/blog/tidycensus-show-call/</guid>
+    <pubDate>Mon, 18 Nov 2019 00:00:00 GMT</pubDate>
+    <description>I think the tidycensus package is the easiest way to access U.S. Census data in R. Using familiar R syntax, you specify the variables and geography…</description>
+  </item>
+  <item>
+    <title>space = "free" or how to fix your facet (width)</title>
+    <link>https://mattherman.info/blog/fix-facet-width/</link>
+    <guid>https://mattherman.info/blog/fix-facet-width/</guid>
+    <pubDate>Sun, 20 Oct 2019 00:00:00 GMT</pubDate>
+    <description>No one loves a ggplot facet more than me, so recently when I was making a bar chart at work comparing the performance of different offices, I thought…</description>
+  </item>
+  <item>
+    <title>Getting Census data from multiple years using tidycensus and purrr</title>
+    <link>https://mattherman.info/blog/tidycensus-mult-year/</link>
+    <guid>https://mattherman.info/blog/tidycensus-mult-year/</guid>
+    <pubDate>Tue, 13 Nov 2018 00:00:00 GMT</pubDate>
+    <description>How to get Census data for the same area across multiple years with tidycensus and purrr, so you can compare change over time.</description>
+  </item>
+  <item>
+    <title>Point-in-polygon with sf</title>
+    <link>https://mattherman.info/blog/point-in-poly/</link>
+    <guid>https://mattherman.info/blog/point-in-poly/</guid>
+    <pubDate>Tue, 09 Oct 2018 00:00:00 GMT</pubDate>
+    <description>During graduate school, I started working with spatial data and making maps using ArcGIS. It was the primary tool used by my Geography professors, it…</description>
+  </item>
+  <item>
+    <title>Getting Census data from multiple states using tidycensus and purrr</title>
+    <link>https://mattherman.info/blog/tidycensus-mult/</link>
+    <guid>https://mattherman.info/blog/tidycensus-mult/</guid>
+    <pubDate>Sun, 07 Oct 2018 00:00:00 GMT</pubDate>
+    <description>If you work with US Census data, you probably already know about the excellent tidycensus package. It provides simple and intuitive access to data…</description>
+  </item>
+  <item>
+    <title>How Staten Island voted in 2016 (and what it might mean for 2018)</title>
+    <link>https://mattherman.info/blog/cd11-vote/</link>
+    <guid>https://mattherman.info/blog/cd11-vote/</guid>
+    <pubDate>Wed, 28 Feb 2018 00:00:00 GMT</pubDate>
+    <description>Maps in R of how Staten Island and south Brooklyn voted in 2016, combining election results with census data for a deep canvassing group.</description>
+  </item>
+  <item>
+    <title>How many women in New York are pregnant right now?</title>
+    <link>https://mattherman.info/blog/nys-pregnancy/</link>
+    <guid>https://mattherman.info/blog/nys-pregnancy/</guid>
+    <pubDate>Wed, 31 Jan 2018 00:00:00 GMT</pubDate>
+    <description>When I found out that J was pregnant, my first thought was OMG, I’m so excited to be a dad! My second thought was, I wonder how many other women in…</description>
+  </item>
+  <item>
+    <title>Oh, Hello</title>
+    <link>https://mattherman.info/blog/oh-hello/</link>
+    <guid>https://mattherman.info/blog/oh-hello/</guid>
+    <pubDate>Fri, 12 Jan 2018 00:00:00 GMT</pubDate>
+    <description>Welcome! This is my brand new website and blog. In part, it is a simple personal site with information about who I am and what I'm doing. It's also a…</description>
+  </item>
+</channel>
+</rss>

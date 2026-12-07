@@ -1,0 +1,263 @@
+/* fonts */
+
+@font-face {
+  font-family: "Newsreader";
+  src: url("/fonts/newsreader.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Newsreader";
+  src: url("/fonts/newsreader-italic.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("/fonts/atkinson-next.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("/fonts/atkinson-next-italic.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* tokens */
+
+:root {
+  --ink: #1d1d1d;
+  --muted: #6b6b6b;
+  --rule: #b5b5b5;
+  --link: #1c2f7a;
+
+  --orange: #ffbf73;
+  --stroke: #d96f00;
+  --yellow: #e6f86a;
+  --yellow-deep: #d4e94a;
+  --blue: #c5dcff;
+
+  --serif: "Newsreader", Georgia, serif;
+  --sans: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+/* base */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font: 17px/1.6 var(--sans);
+}
+
+/*
+  Same outer width on every page, so the masthead stays put. Non-post pages
+  keep a 36em measure via right padding that shrinks away on narrow screens.
+*/
+
+main {
+  max-width: 42em;
+  margin: 0 auto;
+  padding: 3.5rem 1.25rem 4rem;
+}
+
+main:not(.post) {
+  padding-right: calc(1.25rem + clamp(0px, 100vw - 36em, 6em));
+}
+
+h1, h2 {
+  font-family: var(--serif);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+h1 { font-size: 2.6em; margin: 0.35em 0 0.35em; }
+h2 { font-size: 1.3em; margin: 2em 0 0.5em; }
+
+/* links: deep orange marker stroke, full pale highlight on hover */
+
+a, a:visited {
+  color: var(--link);
+  text-decoration: none;
+  padding: 0 0.1em;
+  background-image:
+    linear-gradient(var(--stroke), var(--stroke)),
+    linear-gradient(var(--orange), var(--orange));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% 0.18em, 100% 0;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: background-size 0.15s;
+}
+
+a:hover, a:focus-visible { background-size: 100% 0.18em, 100% 100%; }
+a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+
+/* highlighted links: yellow fill, deeper fill and stroke on hover */
+
+a.hl, a.hl:visited {
+  background-color: var(--yellow);
+  background-image: linear-gradient(var(--stroke), var(--stroke));
+  background-size: 100% 0;
+  padding: 0 0.15em;
+  border-radius: 0.3em 0.1em 0.35em 0.15em;
+  transition: background-size 0.15s, background-color 0.15s;
+}
+
+a.hl:hover, a.hl:focus-visible {
+  background-color: var(--yellow-deep);
+  background-size: 100% 0.18em;
+}
+
+hr {
+  border: 0;
+  border-top: 1px dashed var(--rule);
+  margin: 1.6em 0;
+  clear: both;
+}
+
+ul { padding-left: 1.1em; }
+li { margin-bottom: 0.3em; }
+li::marker { color: #9a9a9a; }
+
+/* highlighter */
+
+mark {
+  color: inherit;
+  padding: 0 0.15em;
+  border-radius: 0.3em 0.1em 0.35em 0.15em;
+}
+
+.hl-yellow { background: var(--yellow); }
+
+h2 span:not(.org) {
+  background: linear-gradient(transparent 58%, var(--blue) 58%);
+  padding: 0 0.15em;
+}
+
+/* pieces */
+
+.date {
+  color: var(--muted);
+}
+
+/* subpage header */
+
+.site-name {
+  font: 600 1.5em/1.2 var(--serif);
+  margin: 0 0 0.3em;
+}
+
+.site-name a, .site-name a:visited {
+  color: var(--ink);
+  background: none;
+  padding: 0;
+}
+
+/* masthead: photo left, name and nav right */
+
+.masthead { display: flex; align-items: center; gap: 0.9em; }
+.masthead img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; }
+.masthead .site-name { font-size: 1.9em; margin: 0 0 0.1em; }
+.masthead nav { margin: 0; }
+
+.masthead-home { gap: 1.4em; }
+.masthead-home img { width: 120px; height: 120px; }
+.masthead-home h1 { margin: 0 0 0.15em; }
+
+.page-title { font-size: 2.2em; margin: 0.2em 0 0.4em; }
+.lede { color: var(--muted); }
+
+/* project entries */
+
+.org {
+  font: 0.85em var(--sans);
+  font-weight: 400;
+  color: var(--muted);
+  margin-left: 0.4em;
+}
+
+.project { margin: 0 0 1.6em; }
+
+.project h3 {
+  font: 600 1.15em/1.3 var(--serif);
+  margin: 0 0 0.2em;
+}
+
+.project p { margin: 0 0 0.4em; }
+
+.project .links { font-size: 0.92em; }
+
+/* blog index */
+
+.year-list h2 { font: 600 1.1em var(--serif); margin: 1.2em 0 0.3em; color: var(--muted); }
+.year-list ul { list-style: none; padding: 0; margin: 0; }
+
+/* posts */
+
+.post-title { font-size: 2em; margin: 0.3em 0 0.2em; }
+.post-meta { margin: 0 0 1.8em; }
+
+.post h2 { font-size: 1.35em; }
+.post h3 { font: 600 1.15em/1.3 var(--serif); margin: 1.6em 0 0.4em; }
+
+.post img, .post video { max-width: 100%; height: auto; }
+.post .html-widget { max-width: 100%; margin: 1.2em 0; }
+.html-widget a, .leaflet-container a { background-image: none; padding: 0; }
+
+.post pre {
+  font: 0.82em/1.5 var(--mono);
+  background: #f7f6f2;
+  border-left: 3px solid var(--rule);
+  padding: 0.8em 1em;
+  overflow-x: auto;
+}
+
+.post code { font-family: var(--mono); font-size: 0.86em; }
+.post pre code { font-size: inherit; }
+
+.post table { border-collapse: collapse; font-size: 0.9em; margin: 1em 0; }
+.post th, .post td { padding: 0.25em 0.7em; border-bottom: 1px solid #e3e3e3; text-align: left; }
+
+.post blockquote {
+  margin: 1.2em 0;
+  padding-left: 1em;
+  border-left: 3px solid var(--rule);
+  color: var(--muted);
+}
+
+.post .footnotes { font-size: 0.9em; color: var(--muted); }
+.post .footnotes hr { margin: 2em 0 1em; }
+
+.back { margin-top: 2.5em; }
+
+footer {
+  font-style: italic;
+  font-size: 0.9em;
+  color: var(--muted);
+}
+
+.score {
+  font: 0.9em var(--mono);
+  font-style: normal;
+}
+
+@media (max-width: 520px) {
+  body { font-size: 16px; }
+  .masthead img { width: 52px; height: 52px; }
+  .masthead-home img { width: 88px; height: 88px; }
+  h1 { font-size: 2.2em; }
+}

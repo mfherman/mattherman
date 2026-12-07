@@ -41,14 +41,14 @@
   --link: #1c2f7a;
 
   --orange: #ffbf73;
+  --stroke: #d96f00;
   --yellow: #e6f86a;
-  --pink: #ffc2e2;
-  --green: #b8f2c2;
+  --yellow-deep: #d4e94a;
   --blue: #c5dcff;
 
   --serif: "Newsreader", Georgia, serif;
   --sans: "Atkinson Hyperlegible Next", system-ui, sans-serif;
-  --mono: "Courier New", ui-monospace, monospace;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 }
 
 /* base */
@@ -62,10 +62,19 @@ body {
   font: 17px/1.6 var(--sans);
 }
 
+/*
+  Same outer width on every page, so the masthead stays put. Non-post pages
+  keep a 36em measure via right padding that shrinks away on narrow screens.
+*/
+
 main {
-  max-width: 36em;
+  max-width: 42em;
   margin: 0 auto;
   padding: 3.5rem 1.25rem 4rem;
+}
+
+main:not(.post) {
+  padding-right: calc(1.25rem + clamp(0px, 100vw - 36em, 6em));
 }
 
 h1, h2 {
@@ -77,20 +86,41 @@ h1, h2 {
 h1 { font-size: 2.6em; margin: 0.35em 0 0.35em; }
 h2 { font-size: 1.3em; margin: 2em 0 0.5em; }
 
-/* links: thin orange marker stroke, full highlight on hover */
+/* links: deep orange marker stroke, full pale highlight on hover */
 
 a, a:visited {
   color: var(--link);
   text-decoration: none;
   padding: 0 0.1em;
-  background: linear-gradient(var(--orange), var(--orange)) no-repeat 0 100% / 100% 0.18em;
+  background-image:
+    linear-gradient(var(--stroke), var(--stroke)),
+    linear-gradient(var(--orange), var(--orange));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% 0.18em, 100% 0;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
   transition: background-size 0.15s;
 }
 
-a:hover, a:focus-visible { background-size: 100% 100%; }
+a:hover, a:focus-visible { background-size: 100% 0.18em, 100% 100%; }
 a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+
+/* highlighted links: yellow fill, deeper fill and stroke on hover */
+
+a.hl, a.hl:visited {
+  background-color: var(--yellow);
+  background-image: linear-gradient(var(--stroke), var(--stroke));
+  background-size: 100% 0;
+  padding: 0 0.15em;
+  border-radius: 0.3em 0.1em 0.35em 0.15em;
+  transition: background-size 0.15s, background-color 0.15s;
+}
+
+a.hl:hover, a.hl:focus-visible {
+  background-color: var(--yellow-deep);
+  background-size: 100% 0.18em;
+}
 
 hr {
   border: 0;
@@ -112,9 +142,6 @@ mark {
 }
 
 .hl-yellow { background: var(--yellow); }
-.hl-pink { background: var(--pink); }
-.hl-green { background: var(--green); }
-.hl-blue { background: var(--blue); }
 
 h2 span:not(.org) {
   background: linear-gradient(transparent 58%, var(--blue) 58%);
@@ -174,25 +201,12 @@ h2 span:not(.org) {
 
 .project .links { font-size: 0.92em; }
 
-.tag {
-  font: 0.7em/1.5 var(--mono);
-  color: var(--muted);
-  vertical-align: 0.15em;
-  border: 1px solid currentColor;
-  border-radius: 3px;
-  padding: 0 0.35em;
-  margin-left: 0.4em;
-  white-space: nowrap;
-}
-
 /* blog index */
 
 .year-list h2 { font: 600 1.1em var(--serif); margin: 1.2em 0 0.3em; color: var(--muted); }
 .year-list ul { list-style: none; padding: 0; margin: 0; }
 
 /* posts */
-
-main.post { max-width: 42em; }
 
 .post-title { font-size: 2em; margin: 0.3em 0 0.2em; }
 .post-meta { margin: 0 0 1.8em; }
@@ -212,7 +226,7 @@ main.post { max-width: 42em; }
   overflow-x: auto;
 }
 
-.post code { font-family: var(--mono); font-size: 0.9em; }
+.post code { font-family: var(--mono); font-size: 0.86em; }
 .post pre code { font-size: inherit; }
 
 .post table { border-collapse: collapse; font-size: 0.9em; margin: 1em 0; }
@@ -221,7 +235,7 @@ main.post { max-width: 42em; }
 .post blockquote {
   margin: 1.2em 0;
   padding-left: 1em;
-  border-left: 3px solid var(--blue);
+  border-left: 3px solid var(--rule);
   color: var(--muted);
 }
 
@@ -239,7 +253,6 @@ footer {
 .score {
   font: 0.9em var(--mono);
   font-style: normal;
-  cursor: help;
 }
 
 @media (max-width: 520px) {

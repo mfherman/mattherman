@@ -4,7 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>space = "free" or how to fix your facet (width) — Matt Herman</title>
+<meta name="description" content="No one loves a ggplot facet more than me, so recently when I was making a bar chart at work comparing the performance of different offices, I thought…">
+<link rel="canonical" href="https://mattherman.info/blog/fix-facet-width/">
+<meta property="og:title" content="space = &quot;free&quot; or how to fix your facet (width) — Matt Herman">
+<meta property="og:description" content="No one loves a ggplot facet more than me, so recently when I was making a bar chart at work comparing the performance of different offices, I thought…">
+<meta property="og:url" content="https://mattherman.info/blog/fix-facet-width/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://mattherman.info/img/mh.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Matt Herman — Blog" href="/blog/index.xml">
 <link rel="preload" href="/fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
@@ -30,13 +38,13 @@
 <img src="/img/mh.png" alt="" width="64" height="64">
 <div>
 <p class="site-name"><a href="/">Matt Herman</a></p>
-<nav><a href="/work/">Work</a> | <a href="/blog/">Blog</a></nav>
+<nav><a href="/work/">Work</a> <span aria-hidden="true">|</span> <a href="/blog/">Blog</a></nav>
 </div>
 </header>
 <hr>
 
 <h1 class="post-title">space = "free" or how to fix your facet (width)</h1>
-<p class="post-meta"><span class="date">2019-10-20</span></p>
+<p class="post-meta"><time class="date" datetime="2019-10-20">October 20, 2019</time></p>
 
 <p>No one loves a ggplot facet more than me, so recently when I was making a bar chart at work comparing the performance of different offices, I thought I would throw in a <code>facet_wrap()</code> to separate the offices by region. This would help to visually compare the performance between offices within each region, as well as showing system-wide performance. But what I soon realized is that my regions had different numbers of offices and so the widths of the bars were different across facets. Ugly! And also misleading because the width of the bars didn’t have any real meaning.</p>
 <p><strong>Enter, <code>space = &quot;free&quot;</code>.</strong></p>
@@ -147,7 +155,7 @@ head(alcohol_per_cap)
 <p class="back"><a href="/blog/">← All posts</a></p>
 
 <hr>
-<footer>Last modified: December 7, 2026 · <a href="mailto:mfherman@gmail.com">email</a> · <a href="https://github.com/mfherman">github</a> · <a href="https://www.linkedin.com/in/matt-herman-data/">linkedin</a> · <span class="score">0–0–2</span></footer>
+<footer><a href="mailto:mfherman@gmail.com">email</a> · <a href="https://github.com/mfherman">github</a> · <a href="https://www.linkedin.com/in/matt-herman-data/">linkedin</a> · <span class="score">0–0–2</span></footer>
 
 </main>
 </body>

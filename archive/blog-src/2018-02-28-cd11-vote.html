@@ -2,6 +2,7 @@
 title: How Staten Island voted in 2016 (and what it might mean for 2018)
 author:
 date: "2018-02-28"
+description: "Maps in R of how Staten Island and south Brooklyn voted in 2016, combining election results with census data for a deep canvassing group."
 slug: cd11-vote
 draft: false
 tags:
@@ -223,7 +224,7 @@ my_map &lt;- tm_shape(ny11_pres_to_map, name = &quot;2016 Presidential&quot;) +
   tm_borders(col = &quot;green&quot;, lwd = 2) + # add lean rep borders
   tm_view(
     alpha = 0.85, # a little less transparent than tmap default
-    basemaps = &quot;Stamen.TonerLite&quot;, # pick a pretty basemap
+    basemaps = &quot;Esri.WorldGrayCanvas&quot;, # pick a pretty basemap
     legend.position = c(&quot;right&quot;, &quot;bottom&quot;)
     )
 

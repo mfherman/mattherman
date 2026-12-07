@@ -4,7 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Getting Census data from multiple years using tidycensus and purrr — Matt Herman</title>
+<meta name="description" content="How to get Census data for the same area across multiple years with tidycensus and purrr, so you can compare change over time.">
+<link rel="canonical" href="https://mattherman.info/blog/tidycensus-mult-year/">
+<meta property="og:title" content="Getting Census data from multiple years using tidycensus and purrr — Matt Herman">
+<meta property="og:description" content="How to get Census data for the same area across multiple years with tidycensus and purrr, so you can compare change over time.">
+<meta property="og:url" content="https://mattherman.info/blog/tidycensus-mult-year/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://mattherman.info/img/mh.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Matt Herman — Blog" href="/blog/index.xml">
 <link rel="preload" href="/fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
@@ -30,13 +38,13 @@
 <img src="/img/mh.png" alt="" width="64" height="64">
 <div>
 <p class="site-name"><a href="/">Matt Herman</a></p>
-<nav><a href="/work/">Work</a> | <a href="/blog/">Blog</a></nav>
+<nav><a href="/work/">Work</a> <span aria-hidden="true">|</span> <a href="/blog/">Blog</a></nav>
 </div>
 </header>
 <hr>
 
 <h1 class="post-title">Getting Census data from multiple years using tidycensus and purrr</h1>
-<p class="post-meta"><span class="date">2018-11-13</span></p>
+<p class="post-meta"><time class="date" datetime="2018-11-13">November 13, 2018</time></p>
 
 <p>This is a follow-up to an <a href="/blog/tidycensus-mult/">earlier blog post</a> where I walked through how to download Census data from multiple state/county combinations using <code>tidycensus</code> and <code>purrr</code>. In this post, I’ll show how to get Census data from <strong>multiple years</strong> for the same geographic area. This is useful if you want to compare change over time.<a href="#fn1" class="footnote-ref" id="fnref1"><sup>1</sup></a></p>
 <p>The approach is similar to the prior post: I use <code>purrr::map_dfr()</code> to loop over a list of years and combine the results of <code>get_acs()</code> into one tibble. In this example, I’ll get the total population and median income for each of the nine counties in the San Francisco Bay Area for 2012 and 2017.</p>
@@ -225,7 +233,7 @@ bay_area_geo %&gt;%
 <p class="back"><a href="/blog/">← All posts</a></p>
 
 <hr>
-<footer>Last modified: December 7, 2026 · <a href="mailto:mfherman@gmail.com">email</a> · <a href="https://github.com/mfherman">github</a> · <a href="https://www.linkedin.com/in/matt-herman-data/">linkedin</a> · <span class="score">0–0–2</span></footer>
+<footer><a href="mailto:mfherman@gmail.com">email</a> · <a href="https://github.com/mfherman">github</a> · <a href="https://www.linkedin.com/in/matt-herman-data/">linkedin</a> · <span class="score">0–0–2</span></footer>
 
 </main>
 </body>

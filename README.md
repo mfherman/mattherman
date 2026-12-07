@@ -12,7 +12,7 @@ The site is hand-written static HTML with no build step. Netlify serves the `sit
 | `site/style.css` | The one stylesheet |
 | `site/blog/<slug>/` | Old blog posts (2018–2020), generated |
 | `archive/blog-src/` | Original blogdown sources for the posts, not served |
-| `scripts/wrap-posts.py` | Wraps the posts in the site header and footer |
+| `scripts/wrap-posts.py` | Wraps the posts in the site header and footer; writes the writing index and `sitemap.xml` |
 | `netlify.toml` | Publish folder and redirects from old URLs |
 
 ## Editing

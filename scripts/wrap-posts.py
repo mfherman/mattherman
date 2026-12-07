@@ -1,7 +1,9 @@
 """Wrap the frozen blogdown posts in the site's header and footer.
 
 Reads archive/blog-src/*.html (Hugo front matter + rendered HTML body) and
-writes site/blog/<slug>/index.html for each post, plus the site/blog/ index.
+writes site/blog/<slug>/index.html for each post, the site/blog/ index, and
+site/sitemap.xml.
+
 Re-run after changing the header, footer, or nav:
 
     python scripts/wrap-posts.py
@@ -121,4 +123,20 @@ index = (
 )
 write(OUT / "index.html", index)
 
-print(f"wrote {len(posts)} posts and the index to {OUT.relative_to(ROOT)}")
+# sitemap: fixed pages plus every post
+
+SITE_URL = "https://mattherman.info"
+urls = [f"  <url><loc>{SITE_URL}{path}</loc></url>" for path in ["/", "/work/", "/blog/"]]
+urls += [
+    f"  <url><loc>{SITE_URL}/blog/{slug}/</loc><lastmod>{date}</lastmod></url>"
+    for date, slug, _ in sorted(posts, reverse=True)
+]
+sitemap = (
+    '<?xml version="1.0" encoding="UTF-8"?>\n'
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + "\n".join(urls)
+    + "\n</urlset>\n"
+)
+write(ROOT / "site" / "sitemap.xml", sitemap)
+
+print(f"wrote {len(posts)} posts, the index, and sitemap.xml")

@@ -1,0 +1,8 @@
+# Keep text files LF everywhere, so build output matches on every OS
+
+* text=auto eol=lf
+
+*.png binary
+*.gif binary
+*.pdf binary
+*.woff2 binary

@@ -28,6 +28,24 @@ Don't edit HTML in `site/` by hand; the next build overwrites it.
 - Then run `python scripts/build.py` and `python scripts/check_site.py`, and commit the changes in `site/`.
 - Resume: replace `site/resume.pdf`.
 
+## Old URLs
+
+The site replaced a blogdown/Hugo site, and the old posts still get search traffic.
+
+- Posts keep their old addresses, `/blog/<slug>/`, set by `slug:` in each post's front matter. Never change a slug.
+- `netlify.toml` sends other old addresses (`/home/`, `/projects/*`, `/tags/*`, `/categories/*`, old feeds, the old resume PDF) to their new homes with 301s.
+- The RSS feed `/blog/index.xml` uses the same `<guid>` values as the old feed, so subscribers don't see duplicates.
+
+## Checks
+
+CI (`.github/workflows/check.yml`) runs on every pull request and every push to `main`. It fails if:
+
+- `site/` differs from a fresh `python scripts/build.py`
+- any local `href` or `src` in `site/` points at a missing file
+- any `<img>` has no `alt` (use `alt=""` for decorative images)
+
+Redirects only run on Netlify, so check them on the deploy preview.
+
 ## Preview
 
 ```sh

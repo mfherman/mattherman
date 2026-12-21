@@ -70,6 +70,8 @@ MASTHEAD_INNER = f"""<header class="masthead">
 </header>
 """
 
+SKIP_LINK = '<a class="skip" href="#content">Skip to content</a>'
+
 FOOTER = """
 <hr>
 <footer><a href="mailto:mfherman@gmail.com">email</a> · <a href="https://github.com/mfherman">github</a> · <a href="https://www.linkedin.com/in/matt-herman-data/">linkedin</a> · <span class="score">0–0–2</span></footer>
@@ -82,13 +84,16 @@ MATHJAX = """<script>window.MathJax = { tex: { inlineMath: [["\\\\(", "\\\\)"]] 
 """
 
 
-def render(body, *, title, path, description=None, layout="inner", og_type="website", main_class=""):
+def render(body, *, title, path, description=None, layout="inner", og_type="website", page_class=""):
     """Wrap body HTML in the shared head, masthead, and footer.
 
     layout is "home" (large masthead), "inner" (small masthead), or "bare"
-    (small masthead; no preloads, GA, feed link, Open Graph, or footer).
+    (small masthead; no preloads, feed link, Open Graph, or footer).
+    Every layout but "bare" needs a description.
     """
     bare = layout == "bare"
+    if not bare and not description:
+        raise ValueError(f"{path}: needs a description (layout {layout!r})")
     head = (
         '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
         '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
@@ -111,28 +116,33 @@ def render(body, *, title, path, description=None, layout="inner", og_type="webs
         head += '<link rel="alternate" type="application/rss+xml" title="Matt Herman — Blog" href="/blog/index.xml">\n'
         head += PRELOADS
     head += '<link rel="stylesheet" href="/style.css">\n'
-    if not bare:
-        head += GA
-    cls = f' class="{main_class}"' if main_class else ""
+    head += GA
+    cls = f"page {page_class}".strip()
     masthead = MASTHEAD_HOME if layout == "home" else MASTHEAD_INNER
     return (
-        f"{head}</head>\n<body>\n<main{cls}>\n\n{masthead}<hr>\n\n"
+        f'{head}</head>\n<body>\n{SKIP_LINK}\n<div class="{cls}">\n\n{masthead}<hr>\n\n'
+        '<main id="content">\n'
         + body.strip("\n")
-        + "\n"
+        + "\n</main>\n"
         + ("" if bare else FOOTER)
-        + "\n</main>\n</body>\n</html>\n"
+        + "\n</div>\n</body>\n</html>\n"
     )
 
 
-def front_matter(path):
+def front_matter(path, required=()):
     """Split a file into (meta, body). Meta keeps top-level scalar keys only."""
     text = path.read_text(encoding="utf-8").replace("\r\n", "\n")
     m = re.match(r"---\n(.*?)\n---\n", text, re.S)
+    if not m:
+        raise ValueError(f"{path}: no front matter (a --- block at the top)")
     meta = {}
     for line in m.group(1).splitlines():
         key, sep, value = line.partition(":")
         if sep and not line.startswith((" ", "-")):
             meta[key.strip()] = value.strip().strip("'\"")
+    missing = [key for key in required if not meta.get(key)]
+    if missing:
+        raise ValueError(f"{path}: front matter is missing {', '.join(missing)}")
     return meta, text[m.end():]
 
 
@@ -161,7 +171,7 @@ def write(path, text):
 # Hand-written pages: src/pages/<name>.html -> /, /404.html, or /<name>/
 
 for src in sorted(PAGES.glob("*.html")):
-    meta, body = front_matter(src)
+    meta, body = front_matter(src, required=("title", "layout"))
     name = src.stem
     path = {"index": "/", "404": "/404.html"}.get(name, f"/{name}/")
     out = SITE / path.lstrip("/")
@@ -182,7 +192,7 @@ for src in sorted(PAGES.glob("*.html")):
 
 posts = []
 for src in sorted(POSTS.glob("*.html")):
-    meta, body = front_matter(src)
+    meta, body = front_matter(src, required=("title", "date", "slug"))
     if meta.get("draft") == "true":
         continue
     body = body.replace(
@@ -207,7 +217,7 @@ for src in sorted(POSTS.glob("*.html")):
             path=f"/blog/{meta['slug']}/",
             description=description,
             og_type="article",
-            main_class="post",
+            page_class="post",
         ),
     )
     posts.append((meta["date"], meta["slug"], title, description))

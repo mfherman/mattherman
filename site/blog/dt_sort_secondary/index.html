@@ -32,7 +32,8 @@
 </script>
 </head>
 <body>
-<main class="post">
+<a class="skip" href="#content">Skip to content</a>
+<div class="page post">
 
 <header class="masthead">
 <img src="/img/mh.png" alt="" width="64" height="64">
@@ -43,6 +44,7 @@
 </header>
 <hr>
 
+<main id="content">
 <h1 class="post-title">Custom sorting of strings in DT with an invisible column</h1>
 <p class="post-meta"><time class="date" datetime="2020-05-21">May 21, 2020</time></p>
 
@@ -58,7 +60,7 @@
 
 
 <p>This is the second in a series of posts that describes small enhancements that you can add to your R Markdown documents and dashboards to give them a more “interactive feel” while not relying on Shiny for that interactivity. All of the interactions I will describe are executed on the client-side and can be implemented with a static, self-contained HTML file. Here are the other posts in the series:</p>
-<p><a href="/blog/dt_searchpanes"><strong>Tip 1: Use SearchPanes to select rows in a DataTable</strong></a></p>
+<p><a href="/blog/dt_searchpanes/"><strong>Tip 1: Use SearchPanes to select rows in a DataTable</strong></a></p>
 <p>In this post, we will be using the <a href="https://rstudio.github.io/DT/">DT package</a> with data from the <a href="https://github.com/hadley/nycflights13">nycflights13 package</a>, so if you don’t have it installed:</p>
 <pre class="r"><code>install.packages(&quot;nycflights13&quot;)</code></pre>
 <p><strong>Tip 2: Order string dates by an invisible DataTable column</strong></p>
@@ -92,10 +94,11 @@ The table looks okay to start because it is in the same order as the input data 
 <p>You don’t need to use the row names as your sort order column. Set any other column in your data to be a sort order by using the appropriate column index in the <code>orderData</code> argument and then choose whether or not to hide that column with the <code>visible</code> option.</p>
 
 <p class="back"><a href="/blog/">← All posts</a></p>
+</main>
 
 <hr>
 <footer><a href="mailto:mfherman@gmail.com">email</a> · <a href="https://github.com/mfherman">github</a> · <a href="https://www.linkedin.com/in/matt-herman-data/">linkedin</a> · <span class="score">0–0–2</span></footer>
 
-</main>
+</div>
 </body>
 </html>

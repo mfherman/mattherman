@@ -71,7 +71,7 @@ east_africa &lt;- gapminder %&gt;%
     )
 
 bar</code></pre>
-<p><img src="/blog/2020-01-03-ppt-patchwork_files/figure-html/unnamed-chunk-4-1.png" width="1260" /></p>
+<p><img src="/blog/2020-01-03-ppt-patchwork_files/figure-html/unnamed-chunk-4-1.png" alt="Bar chart of 2007 life expectancy in five East African countries: Kenya 54.1 years, Tanzania 52.5, Malawi 48.3, Zambia 42.4, and Mozambique 42.1." width="1260" /></p>
 <p>Next, a line chart to look at the trend in life expectancy by country over time.</p>
 <pre class="r"><code>line &lt;- east_africa %&gt;%
   ggplot(aes(x = year, y = lifeExp, color = country)) +
@@ -90,7 +90,7 @@ bar</code></pre>
   )
 
 line</code></pre>
-<p><img src="/blog/2020-01-03-ppt-patchwork_files/figure-html/unnamed-chunk-5-1.png" width="1260" /></p>
+<p><img src="/blog/2020-01-03-ppt-patchwork_files/figure-html/unnamed-chunk-5-1.png" alt="Line chart of life expectancy from 1952 to 2007 in Kenya, Tanzania, Malawi, Zambia, and Mozambique. All five rise until the late 1980s, then fall in the 1990s. Zambia drops the most, from about 51 to under 40, before recovering slightly by 2007." width="1260" /></p>
 <p>Lastly, a table with life expectancy, population, and GDP for each country for the most recent year of data. To make a table that I can combine with the above ggplots, I’ll use <a href="https://cran.r-project.org/web/packages/gridExtra/vignettes/tableGrob.html"><code>gridExtra::tableGrob()</code></a>, which renders tables as grobs (<a href="https://www.stat.auckland.ac.nz/~paul/useR2015-grid/grid-slides.html">grid graphical objects</a>).</p>
 <pre class="r"><code>tab &lt;- east_africa %&gt;% 
   filter(year == max(year)) %&gt;% 
@@ -104,7 +104,7 @@ line</code></pre>
   tableGrob(theme = ttheme_minimal(), rows = NULL)
 
 grid.arrange(tab)</code></pre>
-<p><img src="/blog/2020-01-03-ppt-patchwork_files/figure-html/unnamed-chunk-6-1.png" width="1260" /></p>
+<p><img src="/blog/2020-01-03-ppt-patchwork_files/figure-html/unnamed-chunk-6-1.png" alt="Table image for 2007 with country, population, GDP per capita, and life expectancy. Kenya: 35,610,177; $1,463; 54.1. Tanzania: 38,139,640; $1,107; 52.5. Malawi: 13,327,079; $759; 48.3. Zambia: 11,746,035; $1,271; 42.4. Mozambique: 19,951,656; $824; 42.1." width="1260" /></p>
 <p>Alright, I’ve got the three graphical elements I want to combine into one layout on a single slide. Now comes the magical <a href="https://patchwork.data-imaginist.com/">patchwork package</a> to assemble these elements into one graphic.</p>
 <p>I’m thinking this will look best with the bar chart and table side-by-side on the top half of the slide and the line chart below them. To do this, I take the elements created above and describe their arrangement using the fun <a href="https://patchwork.data-imaginist.com/articles/guides/layout.html">patchwork syntax</a>. Then, I’ll add a title and caption to finish off the layout.</p>
 <pre class="r"><code>layout &lt;- (bar + tab) / line
@@ -117,7 +117,7 @@ layout +
              gapminder.org/data/&quot;,
   theme = theme(plot.title = element_text(size = 20, hjust = 0.5, face = &quot;bold&quot;))
   )</code></pre>
-<p><img src="/blog/2020-01-03-ppt-patchwork_files/figure-html/unnamed-chunk-7-1.png" width="2160" /></p>
+<p><img src="/blog/2020-01-03-ppt-patchwork_files/figure-html/unnamed-chunk-7-1.png" alt="Combined patchwork layout titled Life Expectancy of Selected Countries in East Africa, with the life expectancy bar chart and the data table side by side on top and the 1952 to 2007 line chart across the bottom." width="2160" /></p>
 <p>All that’s left to do is to get this onto a PowerPoint slide!</p>
 <p>First, create a new R Markdown document and specify <code>powerpoint_presentation</code> as the output format in the YAML header:</p>
 <pre class="yaml"><code>---
@@ -129,7 +129,7 @@ output:
 ---</code></pre>
 <p>If you want to use a PowerPoint template, you can <a href="https://bookdown.org/yihui/rmarkdown/powerpoint-presentation.html">specify a reference document</a> in the header. This can be useful if you need to match a corporate brand or theme.</p>
 <p>Then, in the body of the R Markdown file, create a code chunk with all the above code to create the plots and layouts. Finally, click the Knit button from RStudio or run <code>rmarkdown::render()</code> to generate the PowerPoint presentation. And here is a screenshot of resulting presentation:</p>
-<p><img src="/img/patchwork-ppt.png" /></p>
+<p><img src="/img/patchwork-ppt.png" alt="Screenshot of PowerPoint showing the combined East Africa life expectancy figure placed as a single image on slide 2 of the generated deck." /></p>
 <p>One thing that took a little trial and error was setting the <code>fig.width</code> and <code>fig.height</code> options of the knitr chunk as well as the dimensions of the content area in the PowerPoint template so that the patchwork layout fills the slides appropriately.</p>
 <p>This example demonstrated how to make a singe PowerPoint slide with multiple images using patchwork. But of course, one of the super powers of programmatically creating slides is that you can very easily create a second or third or fourth slide with other countries specified. One nice way to implement this would be to use a parameterized <a href="https://bookdown.org/yihui/rmarkdown-cookbook/child-document.html">child document</a> and iterate through different sets of countries. (Next blog post, perhaps?)</p>
 <p>You can find the complete <a href="https://github.com/mfherman/mattherman/blob/master/static/ppt/multi-image-ppt.Rmd">R Markdown file</a>, the <a href="https://github.com/mfherman/mattherman/blob/master/static/ppt/template.pptx">PowerPoint template I used</a>, and the rendered <a href="https://github.com/mfherman/mattherman/blob/master/static/ppt/multi-image-ppt.pptx">PowerPoint</a> on GitHub.</p>

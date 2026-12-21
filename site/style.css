@@ -67,15 +67,29 @@ body {
   keep a 36em measure via right padding that shrinks away on narrow screens.
 */
 
-main {
+.page {
   max-width: 42em;
   margin: 0 auto;
   padding: 3.5rem 1.25rem 4rem;
 }
 
-main:not(.post) {
+.page:not(.post) {
   padding-right: calc(1.25rem + clamp(0px, 100vw - 36em, 6em));
 }
+
+/* skip link: hidden until focused */
+
+.skip, .skip:visited {
+  position: absolute;
+  left: 0.5rem;
+  top: -3rem;
+  z-index: 10;
+  padding: 0.3em 0.6em;
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+.skip:focus { top: 0.5rem; }
 
 h1, h2 {
   font-family: var(--serif);
@@ -131,7 +145,7 @@ hr {
 
 ul { padding-left: 1.1em; }
 li { margin-bottom: 0.3em; }
-li::marker { color: #9a9a9a; }
+li::marker { color: #888; }
 
 /* highlighter */
 
@@ -253,6 +267,10 @@ footer {
 .score {
   font: 0.9em var(--mono);
   font-style: normal;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a, a.hl { transition: none; }
 }
 
 @media (max-width: 520px) {

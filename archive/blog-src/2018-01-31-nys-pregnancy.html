@@ -283,7 +283,7 @@ preg %&gt;% summarize(
     panel.grid.major.x = element_blank()
   ) +
   scale_y_continuous(labels = scales::percent)</code></pre>
-<p><img src="/blog/2018-01-31-nys-pregnancy_files/figure-html/preg_pct_plot-1.png" width="1260" /></p>
+<p><img src="/blog/2018-01-31-nys-pregnancy_files/figure-html/preg_pct_plot-1.png" alt="Lollipop chart of the percentage of women aged 15 to 44 who are pregnant in each New York State county. Most counties fall between 4 and 6 percent. Tompkins is lowest at under 3 percent, and Rockland and Jefferson are highest at about 7 percent." width="1260" /></p>
 <p>It looks like the percentage in most counties is between 4% and 6%, but there are some outliers, especially at the high end. In Jefferson County, 7.5% of women of reproductive age are estimated to be pregnant, well above the statewide average of 5.2%. Other counties with above-average pregnancy percentages are Rockland, Montgomery, Kings (Brooklyn), and Bronx counties.</p>
 <p>On the low end of the distribution is Tompkins County, where only 2.8% of women of reproductive age are pregnant. Cornell University and Ithaca College are located in Tompkins County, so it seems that the college students are inflating the number of women between 15 and 44 and thus driving down the pregnancy rate. (In a later blog post, I’ll explore covariates that are associated with county-level pregnancy rates and begin to explain these observed differences.)</p>
 <p>Finally, I’d like to put these results on a map. This is relatively straightforward since I already downloaded county geometries along with my Census data. But, I had some trouble figuring out how to best represent total pregnancies as well as pregnancy rates. I landed on two maps for these two phenomena.</p>
@@ -324,7 +324,7 @@ dots &lt;- preg_sf %&gt;%
       align = &quot;left&quot;,
       position = c(0.01, 0.02)
     )</code></pre>
-<p><img src="/blog/2018-01-31-nys-pregnancy_files/figure-html/dot_dens-1.png" width="1260" /></p>
+<p><img src="/blog/2018-01-31-nys-pregnancy_files/figure-html/dot_dens-1.png" alt="Dot-density map of pregnant women in New York State in 2015, with one dot per 50 women. Dots cluster heavily in New York City and on Long Island, with smaller clusters around Buffalo, Rochester, Syracuse, and Albany, and few dots in the Adirondacks." width="1260" /></p>
 <p>This map does a decent job of representing where pregnant women live in New York, but it more or less looks like a map of total population density in New York State. To show the variation observed in pregnancy rates, I need to make a map with these relative percentages, rather than total numbers of pregnant women. To do this, I turn to a choropleth map where the colors of the counties represent the percentage of women of reproductive age who are pregnant. And to spice it up, I’ll make this map interactive and add a basemap and popups with detailed data for each county.</p>
 <pre class="r"><code># change tmap to interactive mode
 tmap_mode(&quot;view&quot;)

@@ -14,16 +14,18 @@ The site is static HTML. A small Python script (standard library only) writes ev
 | `src/pages/` | Body content of the home (`index.html`), work (`work.html`), and 404 (`404.html`) pages |
 | `archive/blog-src/` | Original blogdown sources for the posts, not served |
 | `scripts/build.py` | Shared head, masthead, and footer; writes all pages, the blog index, the RSS feed, and `sitemap.xml` |
+| `scripts/check_site.py` | Fails on broken local links and on `<img>` without `alt` |
+| `.github/workflows/check.yml` | CI: rebuilds, fails if `site/` differs from the build, runs the check |
 | `netlify.toml` | Publish folder and redirects from old URLs |
 
 ## Editing
 
 Don't edit HTML in `site/` by hand; the next build overwrites it.
 
-- Home, work, or 404 page: edit the body in `src/pages/`. The front matter sets `title`, `description`, and `layout` (`home`, `inner`, or `bare`).
+- Home, work, or 404 page: edit the body in `src/pages/`. The front matter needs `title` and `layout` (`home`, `inner`, or `bare`), plus `description` unless the layout is `bare`.
 - Head, masthead, nav, footer, or GA: edit the constants and `render()` in `scripts/build.py`.
-- Post text or post metadata: edit `archive/blog-src/*.html`. An optional `description:` overrides the one taken from the first paragraph.
-- Then run `python scripts/build.py` and commit the changes in `site/`.
+- Post text or post metadata: edit `archive/blog-src/*.html`. An optional `description:` overrides the one taken from the first paragraph. Give every image `alt` text.
+- Then run `python scripts/build.py` and `python scripts/check_site.py`, and commit the changes in `site/`.
 - Resume: replace `site/resume.pdf`.
 
 ## Preview

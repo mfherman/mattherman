@@ -1,0 +1,28 @@
+name: check site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # site/ is committed, so it must match a fresh build
+
+      - name: Build
+        run: python scripts/build.py
+      - name: site/ matches the build
+        run: |
+          git status --porcelain site/
+          git diff --exit-code site/
+          test -z "$(git status --porcelain site/)"
+
+      - name: Links and alt text
+        run: python scripts/check_site.py

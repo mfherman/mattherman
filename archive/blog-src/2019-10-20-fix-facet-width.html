@@ -73,14 +73,14 @@ head(alcohol_per_cap)
   ggplot(aes(x = country, y = value)) +
   geom_col() +
   facet_wrap(vars(region), scales = &quot;free_x&quot;)</code></pre>
-<p><img src="/blog/2019-10-20-fix-facet-width_files/figure-html/unnamed-chunk-2-1.png" width="1260" /></p>
+<p><img src="/blog/2019-10-20-fix-facet-width_files/figure-html/unnamed-chunk-2-1.png" alt="Bar chart of a value for each country, faceted into Central, North, and South America panels of equal width. North America's three bars are wide, while the twelve South American bars are thin, and the country labels overlap so badly they cannot be read." width="1260" /></p>
 <p>A few problems here: the order of the regions and countries are alphabetical; we can’t read the country axis labels; and the bars are different widths (the whole point of this post!).</p>
 <p>To make all the bars the same width, I’m going to switch from <code>facet_wrap()</code> to <code>facet_grid()</code> so I can use the <code>space</code> argument to allow the widths of the facets to vary based on the number of x values in each facet.</p>
 <pre class="r"><code>alcohol_per_cap %&gt;% 
   ggplot(aes(x = country, y = value)) +
   geom_col() +
   facet_grid(cols = vars(region), scales = &quot;free_x&quot;, space = &quot;free_x&quot;)</code></pre>
-<p><img src="/blog/2019-10-20-fix-facet-width_files/figure-html/unnamed-chunk-3-1.png" width="1260" /></p>
+<p><img src="/blog/2019-10-20-fix-facet-width_files/figure-html/unnamed-chunk-3-1.png" alt="The same faceted bar chart with panel widths scaled to the number of countries, so every bar is the same width. The country labels along the x-axis still overlap." width="1260" /></p>
 <p>That’s better: the width of each region facet is now proportional to the number of countries in that region, making each country’s bar the same width.</p>
 <p>Now, there are clearly many other issues with this plot, so I’ll polish it up a bit for fun.</p>
 <pre class="r"><code>alcohol_per_cap %&gt;% 
@@ -112,7 +112,7 @@ head(alcohol_per_cap)
     legend.position = &quot;none&quot;,
     panel.grid.major.y = element_blank(),
     )</code></pre>
-<p><img src="/blog/2019-10-20-fix-facet-width_files/figure-html/unnamed-chunk-4-1.png" width="1260" /></p>
+<p><img src="/blog/2019-10-20-fix-facet-width_files/figure-html/unnamed-chunk-4-1.png" alt="Horizontal bar chart titled Which country in the Americas parties (drinks) the hardest, showing total alcohol consumed per capita in 2016, in separate North, Central, and South America panels sized to their number of countries. Uruguay is highest at about 10.8 liters, the United States leads North America at about 9.8, and Guatemala is lowest at about 2.5." width="1260" /></p>
 <p>To be honest, I think this plot would actually be better without facets so you can more easily compare the overall ranking of countries. But, this was just a fun of how to use <code>space = &quot;free&quot;</code>, right?</p>
-<p><img src="/blog/2019-10-20-fix-facet-width_files/figure-html/unnamed-chunk-5-1.png" width="1260" /></p>
+<p><img src="/blog/2019-10-20-fix-facet-width_files/figure-html/unnamed-chunk-5-1.png" alt="The same alcohol consumption data as one horizontal bar chart sorted from highest to lowest, with bars colored by region instead of split into panels. Uruguay, the United States, and Argentina top the list, and Guatemala is at the bottom." width="1260" /></p>
 <p>P.S. Spring Break 2020 in Montevideo?!?!</p>

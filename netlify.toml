@@ -26,6 +26,28 @@
   to = "/blog/index.xml"
   status = 301
 
+# Tag and category feeds go to the one feed, ahead of the page wildcards below.
+
+[[redirects]]
+  from = "/tags/:tag/index.xml"
+  to = "/blog/index.xml"
+  status = 301
+
+[[redirects]]
+  from = "/categories/:category/index.xml"
+  to = "/blog/index.xml"
+  status = 301
+
+[[redirects]]
+  from = "/tags/index.xml"
+  to = "/blog/index.xml"
+  status = 301
+
+[[redirects]]
+  from = "/categories/index.xml"
+  to = "/blog/index.xml"
+  status = 301
+
 [[redirects]]
   from = "/blog/page/*"
   to = "/blog/"

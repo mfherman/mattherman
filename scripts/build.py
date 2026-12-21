@@ -53,7 +53,7 @@ PRELOADS = """<link rel="preload" href="/fonts/atkinson-next.woff2" as="font" ty
 NAV = '<nav><a href="/work/">Work</a> <span aria-hidden="true">|</span> <a href="/blog/">Blog</a></nav>'
 
 MASTHEAD_HOME = f"""<header class="masthead masthead-home">
-<img src="/img/mh.png" alt="" width="120" height="120">
+<a class="photo" href="/" tabindex="-1" aria-hidden="true"><img src="/img/mh.png" alt="" width="120" height="120"></a>
 <div>
 <h1>Matt Herman</h1>
 {NAV}
@@ -62,7 +62,7 @@ MASTHEAD_HOME = f"""<header class="masthead masthead-home">
 """
 
 MASTHEAD_INNER = f"""<header class="masthead">
-<img src="/img/mh.png" alt="" width="64" height="64">
+<a class="photo" href="/" tabindex="-1" aria-hidden="true"><img src="/img/mh.png" alt="" width="64" height="64"></a>
 <div>
 <p class="site-name"><a href="/">Matt Herman</a></p>
 {NAV}
@@ -74,7 +74,7 @@ SKIP_LINK = '<a class="skip" href="#content">Skip to content</a>'
 
 FOOTER = """
 <hr>
-<footer><a href="mailto:mfherman@gmail.com">email</a> · <a href="https://github.com/mfherman">github</a> · <a href="https://www.linkedin.com/in/matt-herman-data/">linkedin</a> · <span class="score">0–0–2</span></footer>
+<footer><a href="mailto:mfherman@gmail.com">email</a> · <a href="https://github.com/mfherman">github</a> · <a href="https://www.linkedin.com/in/matt-herman-data/">linkedin</a></footer>
 """
 
 # Loaded only on posts with \[ or \( math.

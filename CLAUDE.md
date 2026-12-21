@@ -19,5 +19,4 @@ Personal site: a professional profile plus 11 frozen blog posts from 2018–2020
 
 - Early-web look: Newsreader for headings, Atkinson Hyperlegible Next for body, highlighter marks, orange thin-stroke links, light mode only.
 - The owner dislikes programmer-flavored styling (man pages, terminal or R console motifs) and the Inter font.
-- Pickleball references are hidden on purpose, such as the `0–0–2` score in the footer. Keep them subtle.
 - The owner likes to choose among several mockups before committing to a design change. Offer options for visual changes.

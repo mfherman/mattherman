@@ -185,6 +185,7 @@ h2 span:not(.org) {
 
 .masthead { display: flex; align-items: center; gap: 0.9em; }
 .masthead img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; }
+.masthead .photo { display: flex; flex-shrink: 0; padding: 0; background: none; }
 .masthead .site-name { font-size: 1.9em; margin: 0 0 0.1em; }
 .masthead nav { margin: 0; }
 
@@ -262,11 +263,6 @@ footer {
   font-style: italic;
   font-size: 0.9em;
   color: var(--muted);
-}
-
-.score {
-  font: 0.9em var(--mono);
-  font-style: normal;
 }
 
 @media (prefers-reduced-motion: reduce) {
